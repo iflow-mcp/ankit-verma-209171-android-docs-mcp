@@ -2,31 +2,37 @@
 
 An MCP (Model Context Protocol) server that gives AI agents direct access to [developer.android.com](https://developer.android.com/) — search docs, look up API references, browse packages, and check release notes.
 
-## Prerequisites
+## Quick Start
 
-- [Bun](https://bun.sh/) v1.1+
-
-## Install
+No installation needed — run directly with `npx` or `bunx`:
 
 ```bash
-bun install
+npx android-docs-mcp
+```
+
+```bash
+bunx android-docs-mcp
 ```
 
 ## Usage
 
-### VS Code (recommended)
+### VS Code
 
-The repo includes `.vscode/mcp.json` — VS Code will auto-detect the server. Open the MCP panel and start **android-docs**.
+Add to your `.vscode/mcp.json` (or use the included one if cloning the repo):
 
-### Manual / stdio
-
-```bash
-bun run start
+```json
+{
+  "servers": {
+    "android-docs": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "android-docs-mcp"]
+    }
+  }
+}
 ```
 
-The server communicates over stdio using the MCP protocol.
-
-### Claude Desktop / other clients
+### Claude Desktop / Cursor / other MCP clients
 
 Add to your MCP config:
 
@@ -34,11 +40,20 @@ Add to your MCP config:
 {
   "mcpServers": {
     "android-docs": {
-      "command": "bun",
-      "args": ["run", "/absolute/path/to/android-docs-mcp/src/index.ts"]
+      "command": "npx",
+      "args": ["-y", "android-docs-mcp"]
     }
   }
 }
+```
+
+### From source
+
+```bash
+git clone https://github.com/ankit-verma-209171/android-docs-mcp.git
+cd android-docs-mcp
+bun install
+bun run dev
 ```
 
 ## Tools
@@ -113,6 +128,10 @@ src/
     └── get-release-notes.ts  # get_release_notes
 ```
 
+## Disclaimer
+
+This tool fetches content from [developer.android.com](https://developer.android.com/) on demand at runtime. The documentation content is owned by Google and licensed under the [Creative Commons Attribution 2.5 License](https://creativecommons.org/licenses/by/2.5/), and code samples are licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0). This project is not affiliated with or endorsed by Google.
+
 ## License
 
-MIT
+Apache 2.0 — see [LICENSE](LICENSE) for details.

@@ -5,7 +5,7 @@
 
 import { cache } from "./cache.js";
 
-const USER_AGENT = "AndroidDocsMCP/1.0 (https://github.com/anthropics/android-docs-mcp)";
+const USER_AGENT = "AndroidDocsMCP/1.0 (https://github.com/ankit-verma-209171/android-docs-mcp)";
 const RETRY_DELAY_MS = 2000;
 const MAX_RETRIES = 1;
 const REQUEST_TIMEOUT_MS = 15000;

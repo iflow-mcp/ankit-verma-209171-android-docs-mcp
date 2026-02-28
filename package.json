@@ -2,16 +2,35 @@
   "name": "android-docs-mcp",
   "version": "1.0.0",
   "description": "MCP server for querying Android official documentation and API references",
-  "module": "src/index.ts",
   "type": "module",
-  "private": true,
   "bin": {
-    "android-docs-mcp": "src/index.ts"
+    "android-docs-mcp": "dist/index.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "start": "bun run src/index.ts",
+    "start": "node dist/index.js",
     "dev": "bun --watch run src/index.ts",
-    "build": "bun build src/index.ts --outdir dist --target bun"
+    "build": "bun build src/index.ts --outdir dist --target node --minify && node -e \"const fs=require('fs');const f='dist/index.js';let c=fs.readFileSync(f,'utf8');c=c.replace(/^#!.*\\n/,'');fs.writeFileSync(f,'#!/usr/bin/env node\\n'+c)\"",
+    "prepublishOnly": "bun run build"
+  },
+  "keywords": [
+    "mcp",
+    "android",
+    "documentation",
+    "developer",
+    "api-reference",
+    "model-context-protocol",
+    "jetpack",
+    "compose",
+    "androidx"
+  ],
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18"
   },
   "devDependencies": {
     "@types/bun": "latest",
