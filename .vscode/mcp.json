@@ -1,0 +1,12 @@
+{
+    "servers": {
+        "android-docs": {
+            "type": "stdio",
+            "command": "bun",
+            "args": [
+                "run",
+                "${workspaceFolder}/src/index.ts"
+            ]
+        }
+    }
+}
