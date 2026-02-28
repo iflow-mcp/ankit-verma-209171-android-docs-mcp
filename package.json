@@ -1,0 +1,29 @@
+{
+  "name": "android-docs-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for querying Android official documentation and API references",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "android-docs-mcp": "src/index.ts"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun --watch run src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/turndown": "^5.0.6"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "cheerio": "^1.2.0",
+    "turndown": "^7.2.2",
+    "zod": "^4.3.6"
+  }
+}
